@@ -12,7 +12,7 @@ class NextQuestion(BaseModel):
     expected_difficulty: int = Field(description="The difficulty level of the generated question (1-10).")
 
 api_key = os.environ.get("GROQ_API_KEY")
-llm = ChatGroq(temperature=0.7, model_name="llama-3.3-70b-versatile", groq_api_key=api_key)
+llm = ChatGroq(temperature=0.7, model_name=os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"), groq_api_key=api_key)
 
 q_parser = PydanticOutputParser(pydantic_object=NextQuestion)
 q_prompt = GENERATE_QUESTION_PROMPT.partial(format_instructions=q_parser.get_format_instructions())

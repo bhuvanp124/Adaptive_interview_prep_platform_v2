@@ -48,7 +48,7 @@ flowchart TD
 
 ### Tech Stack
 - **Orchestration**: LangGraph (`StateGraph`, `MemorySaver`), LangChain Core, Pydantic v2
-- **LLM**: Groq (`llama-3.3-70b-versatile` via `langchain-groq`)
+- **LLM**: Groq (`openai/gpt-oss-120b` with `GROQ_MODEL` override & automatic model fallback via `langchain-groq`)
 - **Backend**: Python, Flask, PyPDF2, PyJWT, Supabase (`supabase-py`)
 - **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4, Zustand, Framer Motion, MediaPipe (`@mediapipe/tasks-vision`), Recharts, `html2pdf.js`
 - **Auth & DB**: Clerk + PostgreSQL (Supabase)
