@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
-import { useStore, InterviewReport } from "../store/useStore";
-import { ArrowLeft, Download, Target, Activity, Zap, ShieldCheck, User } from "lucide-react";
+import { useStore } from "../store/useStore";
+import { ArrowLeft, Download, Target, Activity, Zap, ShieldCheck, User, BookOpen, AlertTriangle } from "lucide-react";
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer } from "recharts";
 import html2pdf from "html2pdf.js";
 
@@ -54,7 +54,13 @@ export function Report() {
         {/* Header */}
         <div className="text-center border-b border-border pb-8">
           <h1 className="text-4xl font-bold tracking-tight mb-2">Interview Performance Report</h1>
-          <p className="text-muted-foreground">Generated on {new Date(report.date).toLocaleString()}</p>
+          <p className="text-muted-foreground">
+            {report.targetRole ? `${report.targetRole} • ` : ""}
+            Generated on {new Date(report.date).toLocaleString()}
+          </p>
+          {report.executiveSummary && (
+            <p className="text-sm text-muted-foreground max-w-2xl mx-auto mt-3">{report.executiveSummary}</p>
+          )}
         </div>
 
         {/* Scores Overview */}
@@ -138,6 +144,49 @@ export function Report() {
               ))}
             </ul>
         </div>
+
+        {report.knowledgeGaps && report.knowledgeGaps.length > 0 && (
+          <div className="pt-8 border-t border-border">
+            <h3 className="text-xl font-bold text-amber-600 flex items-center gap-2 mb-4">
+              <AlertTriangle className="w-5 h-5" /> Identified Knowledge Gaps
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {report.knowledgeGaps.map((gap, i) => (
+                <span key={i} className="px-3 py-1.5 rounded-full text-sm font-medium bg-amber-500/10 text-amber-700 border border-amber-500/20">
+                  {gap}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {report.learningRoadmap && report.learningRoadmap.length > 0 && (
+          <div className="pt-8 border-t border-border">
+            <h3 className="text-xl font-bold text-primary flex items-center gap-2 mb-4">
+              <BookOpen className="w-5 h-5" /> Personalized Learning Roadmap
+            </h3>
+            <div className="space-y-4">
+              {report.learningRoadmap.map((item, i) => (
+                <div key={i} className="p-4 rounded-lg bg-muted/50 border border-border space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <h4 className="font-bold text-base">{item.topic}</h4>
+                    <span className="px-2.5 py-0.5 text-xs font-semibold uppercase rounded-full bg-primary/10 text-primary border border-primary/20">
+                      {item.priority} priority
+                    </span>
+                  </div>
+                  <p className="text-sm text-muted-foreground">{item.reason}</p>
+                  {item.recommended_actions && item.recommended_actions.length > 0 && (
+                    <ul className="list-disc list-inside text-sm text-foreground space-y-1 pt-1">
+                      {item.recommended_actions.map((act, idx) => (
+                        <li key={idx}>{act}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

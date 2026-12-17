@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { UploadCloud, File, Trash2, CheckCircle2, Loader2, Briefcase, GraduationCap, Code, Award, Target } from "lucide-react";
+import { UploadCloud, File, Trash2, CheckCircle2, Loader2, Briefcase, GraduationCap, Code, Award, Target, AlertTriangle, Sparkles } from "lucide-react";
 import { cn } from "../lib/utils";
 import { motion } from "framer-motion";
 import { useAuth } from "@clerk/clerk-react";
@@ -10,6 +10,10 @@ interface ResumeData {
   experience: string[];
   projects: string[];
   certifications: string[];
+  experience_level?: string;
+  strengths?: string[];
+  knowledge_gaps?: string[];
+  summary?: string;
 }
 
 export function ResumeUpload() {
@@ -168,8 +172,47 @@ export function ResumeUpload() {
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="grid grid-cols-1 lg:grid-cols-2 gap-6"
+          className="space-y-6"
         >
+          {(resumeData.summary || (resumeData.strengths && resumeData.strengths.length > 0) || (resumeData.knowledge_gaps && resumeData.knowledge_gaps.length > 0)) && (
+            <div className="bg-card border border-border rounded-xl p-6 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-lg font-bold flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-primary" /> Resume Analysis Agent Insights
+                </h3>
+                {resumeData.experience_level && (
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase bg-primary/10 text-primary border border-primary/20">
+                    Level: {resumeData.experience_level}
+                  </span>
+                )}
+              </div>
+              {resumeData.summary && (
+                <p className="text-sm text-muted-foreground">{resumeData.summary}</p>
+              )}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {resumeData.strengths && resumeData.strengths.length > 0 && (
+                  <div className="p-4 rounded-lg bg-green-500/5 border border-green-500/20">
+                    <p className="text-xs font-bold uppercase text-green-600 mb-2">Identified Strengths</p>
+                    <ul className="space-y-1 text-sm text-foreground">
+                      {resumeData.strengths.map((s, i) => <li key={i}>• {s}</li>)}
+                    </ul>
+                  </div>
+                )}
+                {resumeData.knowledge_gaps && resumeData.knowledge_gaps.length > 0 && (
+                  <div className="p-4 rounded-lg bg-amber-500/5 border border-amber-500/20">
+                    <p className="text-xs font-bold uppercase text-amber-600 mb-2 flex items-center gap-1">
+                      <AlertTriangle className="w-3.5 h-3.5" /> Potential Knowledge Gaps
+                    </p>
+                    <ul className="space-y-1 text-sm text-foreground">
+                      {resumeData.knowledge_gaps.map((g, i) => <li key={i}>• {g}</li>)}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Skills */}
           <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
             <h3 className="text-lg font-bold mb-4 flex items-center gap-2"><Target className="w-5 h-5 text-purple-500"/> Core Skills</h3>
@@ -232,6 +275,7 @@ export function ResumeUpload() {
               </ul>
             </div>
           </div>
+        </div>
         </motion.div>
       )}
     </div>
