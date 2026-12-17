@@ -87,7 +87,8 @@ const ROLE_PRESETS = [
 export function InterviewRoom() {
   const navigate = useNavigate();
   const addReport = useStore((state) => state.addReport);
-  const { resumes, fetchResumes, getToken } = useStore();
+  const { resumes, fetchResumes } = useStore();
+  const { getToken } = useAuth();
 
   const webcamRef = useRef<Webcam>(null);
 
