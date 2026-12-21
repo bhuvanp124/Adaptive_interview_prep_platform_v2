@@ -2,6 +2,8 @@
 
 InterviewAI is an Agentic AI-powered technical and behavioral interview platform built with **LangGraph**, **LangChain + Groq Llama 3**, **Flask**, **PostgreSQL (Supabase)**, and **React + TypeScript**. It combines stateful multi-agent orchestration with real-time **MediaPipe** computer vision analytics and **Web Speech API** transcription.
 
+**Live demo:** [ai-interview-silk-nu.vercel.app](https://ai-interview-silk-nu.vercel.app/)
+
 ## Versions
 
 | Version | Stack | Where |
