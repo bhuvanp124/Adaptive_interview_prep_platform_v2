@@ -2,6 +2,18 @@
 
 InterviewAI is an Agentic AI-powered technical and behavioral interview platform built with **LangGraph**, **LangChain + Groq Llama 3**, **Flask**, **PostgreSQL (Supabase)**, and **React + TypeScript**. It combines stateful multi-agent orchestration with real-time **MediaPipe** computer vision analytics and **Web Speech API** transcription.
 
+## Versions
+
+| Version | Stack | Where |
+|---|---|---|
+| **v2 (current)** | LangGraph multi-agent orchestration, Groq LLMs, Flask + PostgreSQL (Supabase), React + TypeScript, MediaPipe CV | `main` · [release v2.0.0](https://github.com/bhuvanp124/Adaptive_interview_prep_platform/releases/tag/v2.0.0) |
+| **v1** | Flask + OpenAI: resume parsing, generator/critic question loop, Web Speech transcription | [`version-1`](https://github.com/bhuvanp124/Adaptive_interview_prep_platform/tree/version-1) · [release v1.0.0](https://github.com/bhuvanp124/Adaptive_interview_prep_platform/releases/tag/v1.0.0) |
+
+v2 rebuilds the v1 idea as an agentic system. The linear prompt flow became a LangGraph `StateGraph`
+with dedicated agents for resume analysis, planning, evaluation and feedback; tool calling against a
+question bank; conditional follow-up and difficulty routing; a React + TypeScript frontend; and real
+MediaPipe computer-vision analytics in place of v1's mock confidence scoring.
+
 ---
 
 ## Why This Qualifies as Agentic AI
